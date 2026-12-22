@@ -18,3 +18,7 @@ spec:
           image: sissbruecker/linkding:1.47.0-plus-alpine
           ports:
             - containerPort: 9090
+      volumes:
+        - name: linkding-data-pvc
+          persistentVolumeClaim:
+            claimName: linkding-data-pvc
