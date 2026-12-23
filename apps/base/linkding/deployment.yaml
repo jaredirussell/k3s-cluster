@@ -15,11 +15,11 @@ spec:
     spec:
       containers:
         - name: linkding
-          image: sissbruecker/linkding:1.47.0-plus-alpine
+          image: sissbruecker/linkding:1.47.0-plus
           ports:
             - containerPort: 9090
           volumeMounts:
-            - mountPath: /etc/linkding/data
+            - mountPath: /app/data
               name: linkding-data 
       volumes:
         - name: linkding-data
