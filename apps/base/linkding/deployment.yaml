@@ -20,8 +20,8 @@ spec:
             - containerPort: 9090
           volumeMounts:
             - mountPath: /app/data
-              name: linkding-data-pvc 
+              name: linkding-data 
       volumes:
-        - name: linkding-data-pvc
+        - name: linkding-data
           persistentVolumeClaim:
             claimName: linkding-data-pvc
