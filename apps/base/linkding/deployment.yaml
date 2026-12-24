@@ -4,9 +4,6 @@ metadata:
   name: linkding
   namespace: linkding
 spec:
-  securityContext:
-    runAsUser: 33
-    runAsGroup: 33
   replicas: 1
   selector:
     matchLabels:
@@ -19,6 +16,7 @@ spec:
       securityContext:
         runAsUser: 33
         runAsGroup: 33
+        fsGroup: 33
       containers:
         - name: linkding
           image: sissbruecker/linkding:1.47.0-plus
@@ -27,6 +25,8 @@ spec:
           volumeMounts:
             - mountPath: /etc/linkding/data
               name: linkding-data 
+          securityContext:
+            allowPrivilegeEscalation: false
       volumes:
         - name: linkding-data
           persistentVolumeClaim:
