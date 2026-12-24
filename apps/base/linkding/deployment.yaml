@@ -4,6 +4,9 @@ metadata:
   name: linkding
   namespace: linkding
 spec:
+  securityContext:
+    runAsUser: 33
+    runAsGroup: 33
   replicas: 1
   selector:
     matchLabels:
@@ -13,6 +16,9 @@ spec:
       labels:
         app: linkding
     spec:
+      securityContext:
+        runAsUser: 33
+        runAsGroup: 33
       containers:
         - name: linkding
           image: sissbruecker/linkding:1.47.0-plus
