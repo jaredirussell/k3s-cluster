@@ -20,17 +20,9 @@ spec:
       containers:
         - name: linkding
           image: sissbruecker/linkding:1.47.0-plus
-          env:
-					- name: LD_SUPERUSER_NAME
-					  valueFrom:
-					    secretKeyRef:
-					      name: linkding-secret
-					      key: LD_SUPERUSER_NAME
-					- name: LD_SUPERUSER_PASSWORD
-					  valueFrom:
-					    secretKeyRef:
-					      name: linkding-secret
-					      key: LD_SUPERUSER_PASSWORD      
+          envFrom:
+          - secretRef:
+              name: linkding-secret
           ports:
             - containerPort: 9090
           volumeMounts:
