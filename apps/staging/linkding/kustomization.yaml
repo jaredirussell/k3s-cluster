@@ -5,4 +5,4 @@ resources:
   - cloudflare.yaml
   - test-secret.yaml
   - cloudflare-secret.yaml
-  - linkding-secret
+  - linkding-secret.yaml
