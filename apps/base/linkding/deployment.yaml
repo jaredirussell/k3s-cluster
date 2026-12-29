@@ -22,7 +22,7 @@ spec:
           image: sissbruecker/linkding:1.47.0-plus
           envFrom:
           - secretRef:
-              name: linkding-secret
+              name: linkding-container-env-secret
           ports:
             - containerPort: 9090
           volumeMounts:
